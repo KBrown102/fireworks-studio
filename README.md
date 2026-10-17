@@ -44,8 +44,25 @@ python -m http.server 8080
 
 预览访问：`https://kbrown102.github.io/fireworks-studio/`
 
-## 版权声明
+## 配方格式
 
-本仓库仅用于作品展示与预览分享，**未经作者书面授权，禁止复制、转载、二次发布或用于任何商业用途**。源码仅供个人学习参考，请勿搬运。
+配方以 JSON 保存，结构如下（字段与取值范围以工具内实际导出为准）：
 
-个人项目，仅供学习与演示使用。
+```json
+{
+  "name": "配方名",
+  "size": "3",      // 弹体规格：2 | 3 | 4 | 6
+  "delay": 0.6,     // 层间引信延迟（秒）
+  "lift": 55,       // 升空力度系数
+  "layers": [       // 每层配置（可多层叠加）
+    { "col": [255,70,90], "spread": 40, "trail": 50, "glitter": 15, "droop": 8, "persist": 50, "power": 55, "shift": false }
+  ]
+}
+```
+
+- `col`：发色 RGB；`col2`：可选双色（不填则为单色）
+- `spread`：爆炸半径；`trail`：拖尾长度；`glitter`：闪烁强度；`droop`：下垂程度；`persist`：持久度；`power`：爆发力度；`shift`：是否变色
+
+## 许可证
+
+本项目使用 MIT License，详见 [LICENSE](./LICENSE) 文件。
